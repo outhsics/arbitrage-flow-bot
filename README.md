@@ -10,13 +10,13 @@
 
   ### **24/7 Global Demand Monitoring & Automated Arbitrage System**
 
-  [![Live Demo](https://img.shields.io/badge/demo-live-brightgreen.svg?style=flat-square)](https://docs-site-kqolxygh6-outhsics-projects.vercel.app)
+  [![Live Demo](https://img.shields.io/badge/demo-live-brightgreen.svg?style=flat-square)](https://docs-site-ten-theta.vercel.app)
   [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
   [![GitHub stars](https://img.shields.io/github/stars/outhsics/arbitrage-flow-bot?style=social)](https://github.com/outhsics/arbitrage-flow-bot/stargazers)
 
-  **👉 [Live Demo](https://docs-site-kqolxygh6-outhsics-projects.vercel.app)** | **Automatically discover purchase intents from Reddit → Match with suppliers → Generate conversion pages**
+  **👉 [Live Demo (中/EN)](https://docs-site-ten-theta.vercel.app)** | **Automatically discover purchase intents from Reddit → Match with suppliers → Generate conversion pages**
 
-  [Features](#-features) • [Live Demo](https://docs-site-kqolxygh6-outhsics-projects.vercel.app) • [Quick Start](#-quick-start) • [中文文档](./README.zh-CN.md)
+  [Features](#-features) • [Live Demo](https://docs-site-ten-theta.vercel.app) • [Quick Start](#-quick-start) • [中文文档](./README.zh-CN.md)
 
 </div>
 

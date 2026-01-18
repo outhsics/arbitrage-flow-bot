@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arbitrage Flow Bot - 24/7 Reddit Monitoring System</title>
-    <meta name="description" content="24/7 automated system that monitors Reddit for purchase intents and enables rapid response to emerging market opportunities.">
+    <title>套利流量机器人 - 24小时 Reddit 监控系统</title>
+    <meta name="description" content="24小时自动化监控系统，监控 Reddit 购买意图，快速响应市场机会。">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-        body { font-family: 'Inter', sans-serif; }
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Noto Sans SC', 'Inter', sans-serif; }
         .gradient-bg {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         }
@@ -29,6 +30,12 @@
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-10px); }
         }
+        .lang-btn {
+            transition: all 0.3s;
+        }
+        .lang-btn.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
     </style>
 </head>
 <body class="bg-gray-50">
@@ -37,15 +44,25 @@
         <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
             <div class="flex items-center space-x-2">
                 <i class="fas fa-robot text-2xl"></i>
-                <span class="text-xl font-bold">Arbitrage Flow Bot</span>
+                <span class="text-xl font-bold" data-lang="title">套利流量机器人</span>
             </div>
-            <div class="hidden md:flex space-x-6">
-                <a href="#features" class="hover:text-purple-200 transition">Features</a>
-                <a href="#demo" class="hover:text-purple-200 transition">Demo</a>
-                <a href="#quickstart" class="hover:text-purple-200 transition">Quick Start</a>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#features" class="hover:text-purple-200 transition" data-lang="nav-features">功能特性</a>
+                <a href="#demo" class="hover:text-purple-200 transition" data-lang="nav-demo">在线演示</a>
+                <a href="#quickstart" class="hover:text-purple-200 transition" data-lang="nav-quickstart">快速开始</a>
                 <a href="https://github.com/outhsics/arbitrage-flow-bot" target="_blank" class="hover:text-purple-200 transition">
-                    <i class="fab fa-github mr-1"></i>GitHub
+                    <i class="fab fa-github mr-1"></i><span data-lang="nav-github">GitHub</span>
                 </a>
+                <!-- Language Switcher -->
+                <div class="flex items-center space-x-2 border-l border-white/30 pl-6">
+                    <button onclick="switchLanguage('zh')" class="lang-btn active px-3 py-1 rounded text-sm" id="btn-zh">中文</button>
+                    <button onclick="switchLanguage('en')" class="lang-btn px-3 py-1 rounded text-sm" id="btn-en">English</button>
+                </div>
+            </div>
+            <!-- Mobile Language Switcher -->
+            <div class="md:hidden flex items-center space-x-2">
+                <button onclick="switchLanguage('zh')" class="lang-btn active px-2 py-1 rounded text-xs" id="btn-zh-mobile">中文</button>
+                <button onclick="switchLanguage('en')" class="lang-btn px-2 py-1 rounded text-xs" id="btn-en-mobile">EN</button>
             </div>
         </nav>
 
@@ -54,20 +71,20 @@
             <div class="animate-float mb-8">
                 <i class="fas fa-satellite-dish text-8xl opacity-90"></i>
             </div>
-            <h1 class="text-5xl md:text-6xl font-bold mb-6">
-                24/7 Reddit Monitoring System
+            <h1 class="text-5xl md:text-6xl font-bold mb-6" data-lang="hero-title">
+                24小时 Reddit 监控系统
             </h1>
-            <p class="text-xl md:text-2xl mb-8 text-purple-100 max-w-3xl mx-auto">
-                Automatically discover purchase intents, analyze with AI, and respond to market opportunities in real-time.
+            <p class="text-xl md:text-2xl mb-8 text-purple-100 max-w-3xl mx-auto" data-lang="hero-subtitle">
+                自动发现购买意图，AI 智能分析，实时响应市场机会。
             </p>
             <div class="flex flex-col md:flex-row gap-4 justify-center">
                 <a href="https://github.com/outhsics/arbitrage-flow-bot" target="_blank"
                    class="bg-white text-purple-600 px-8 py-4 rounded-lg font-semibold hover:bg-purple-50 transition flex items-center justify-center">
-                    <i class="fab fa-github mr-2"></i>View on GitHub
+                    <i class="fab fa-github mr-2"></i><span data-lang="btn-github">查看 GitHub</span>
                 </a>
                 <a href="#quickstart"
                    class="border-2 border-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-purple-600 transition flex items-center justify-center">
-                    <i class="fas fa-rocket mr-2"></i>Get Started
+                    <i class="fas fa-rocket mr-2"></i><span data-lang="btn-getstarted">立即开始</span>
                 </a>
             </div>
         </div>
@@ -79,19 +96,19 @@
             <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
                 <div>
                     <div class="text-4xl font-bold text-purple-600">24/7</div>
-                    <div class="text-gray-600 mt-2">Monitoring</div>
+                    <div class="text-gray-600 mt-2" data-lang="stat-monitoring">全天监控</div>
                 </div>
                 <div>
-                    <div class="text-4xl font-bold text-purple-600">AI</div>
-                    <div class="text-gray-600 mt-2">Powered Analysis</div>
+                    <div class="text-4xl font-bold text-purple-600" data-lang="stat-ai">AI</div>
+                    <div class="text-gray-600 mt-2" data-lang="stat-ai-desc">智能分析</div>
                 </div>
                 <div>
                     <div class="text-4xl font-bold text-purple-600">100%</div>
-                    <div class="text-gray-600 mt-2">TypeScript</div>
+                    <div class="text-gray-600 mt-2" data-lang="stat-ts">TypeScript</div>
                 </div>
                 <div>
                     <div class="text-4xl font-bold text-purple-600">3K+</div>
-                    <div class="text-gray-600 mt-2">Lines of Code</div>
+                    <div class="text-gray-600 mt-2" data-lang="stat-loc">代码行数</div>
                 </div>
             </div>
         </div>
@@ -100,9 +117,9 @@
     <!-- Features Section -->
     <section id="features" class="py-20">
         <div class="container mx-auto px-6">
-            <h2 class="text-4xl font-bold text-center mb-4">Powerful Features</h2>
-            <p class="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
-                Everything you need to monitor Reddit for purchase intents and respond to market opportunities.
+            <h2 class="text-4xl font-bold text-center mb-4" data-lang="features-title">强大功能</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-2xl mx-auto" data-lang="features-subtitle">
+                监控 Reddit 购买意图并响应市场机会所需的一切功能。
             </p>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -111,8 +128,8 @@
                     <div class="w-14 h-14 bg-purple-100 rounded-lg flex items-center justify-center mb-6">
                         <i class="fab fa-reddit text-3xl text-purple-600"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Reddit Monitoring</h3>
-                    <p class="text-gray-600">Multi-subreddit monitoring with Playwright headless browser. Smart filtering for quality content.</p>
+                    <h3 class="text-xl font-bold mb-3" data-lang="feat-1-title">Reddit 监控</h3>
+                    <p class="text-gray-600" data-lang="feat-1-desc">多 Subreddit 并行监控，使用 Playwright 无头浏览器，智能过滤高质量内容。</p>
                 </div>
 
                 <!-- Feature 2 -->
@@ -120,8 +137,8 @@
                     <div class="w-14 h-14 bg-blue-100 rounded-lg flex items-center justify-center mb-6">
                         <i class="fas fa-brain text-3xl text-blue-600"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">AI-Powered Analysis</h3>
-                    <p class="text-gray-600">Multi-dimensional intent scoring algorithm combining pattern matching, keywords, engagement, and recency.</p>
+                    <h3 class="text-xl font-bold mb-3" data-lang="feat-2-title">AI 智能分析</h3>
+                    <p class="text-gray-600" data-lang="feat-2-desc">多维度意图评分算法，结合模式匹配、关键词、参与度和时效性。</p>
                 </div>
 
                 <!-- Feature 3 -->
@@ -129,8 +146,8 @@
                     <div class="w-14 h-14 bg-green-100 rounded-lg flex items-center justify-center mb-6">
                         <i class="fab fa-telegram text-3xl text-green-600"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Instant Notifications</h3>
-                    <p class="text-gray-600">Telegram & Webhook alerts for high-value opportunities. Never miss a potential sale.</p>
+                    <h3 class="text-xl font-bold mb-3" data-lang="feat-3-title">即时通知</h3>
+                    <p class="text-gray-600" data-lang="feat-3-desc">Telegram 和 Webhook 高价值机会警报，不错过任何潜在销售机会。</p>
                 </div>
 
                 <!-- Feature 4 -->
@@ -138,8 +155,8 @@
                     <div class="w-14 h-14 bg-yellow-100 rounded-lg flex items-center justify-center mb-6">
                         <i class="fas fa-shield-alt text-3xl text-yellow-600"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Production-Ready</h3>
-                    <p class="text-gray-600">PM2 process management, Winston logging, auto-restart. Built for 24/7 operation.</p>
+                    <h3 class="text-xl font-bold mb-3" data-lang="feat-4-title">生产就绪</h3>
+                    <p class="text-gray-600" data-lang="feat-4-desc">PM2 进程管理、Winston 日志记录、自动重启，为 24/7 运行而构建。</p>
                 </div>
 
                 <!-- Feature 5 -->
@@ -147,8 +164,8 @@
                     <div class="w-14 h-14 bg-red-100 rounded-lg flex items-center justify-center mb-6">
                         <i class="fab fa-js text-3xl text-red-600"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Type-Safe</h3>
-                    <p class="text-gray-600">Full TypeScript implementation for better maintainability and fewer bugs.</p>
+                    <h3 class="text-xl font-bold mb-3" data-lang="feat-5-title">类型安全</h3>
+                    <p class="text-gray-600" data-lang="feat-5-desc">完整的 TypeScript 实现，更好的可维护性，更少的 bug。</p>
                 </div>
 
                 <!-- Feature 6 -->
@@ -156,8 +173,8 @@
                     <div class="w-14 h-14 bg-indigo-100 rounded-lg flex items-center justify-center mb-6">
                         <i class="fas fa-cogs text-3xl text-indigo-600"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Highly Configurable</h3>
-                    <p class="text-gray-600">Customize subreddits, scoring thresholds, notifications, and scan intervals.</p>
+                    <h3 class="text-xl font-bold mb-3" data-lang="feat-6-title">高度可配置</h3>
+                    <p class="text-gray-600" data-lang="feat-6-desc">自定义 Subreddit、评分阈值、通知和扫描间隔。</p>
                 </div>
             </div>
         </div>
@@ -166,8 +183,8 @@
     <!-- Demo Section -->
     <section id="demo" class="py-20 bg-gray-900 text-white">
         <div class="container mx-auto px-6">
-            <h2 class="text-4xl font-bold text-center mb-4">Live Demo</h2>
-            <p class="text-gray-400 text-center mb-12">See how the bot analyzes Reddit posts for purchase intents</p>
+            <h2 class="text-4xl font-bold text-center mb-4" data-lang="demo-title">在线演示</h2>
+            <p class="text-gray-400 text-center mb-12" data-lang="demo-subtitle">查看机器人如何分析 Reddit 帖子的购买意图</p>
 
             <div class="max-w-4xl mx-auto">
                 <div class="bg-gray-800 rounded-xl p-8">
@@ -175,26 +192,26 @@
                     <div class="mb-8 p-6 bg-gray-700 rounded-lg">
                         <div class="flex items-start justify-between mb-4">
                             <div class="flex-1">
-                                <h4 class="font-bold text-lg mb-2">📝 Post #1</h4>
-                                <p class="text-gray-300 mb-3">
+                                <h4 class="font-bold text-lg mb-2" data-lang="demo-post-1-title">📝 帖子 #1</h4>
+                                <p class="text-gray-300 mb-3" data-lang="demo-post-1-content">
                                     "Looking for a durable mechanical keyboard for programming. Budget around $100-150."
                                 </p>
                                 <div class="text-sm text-gray-400">
-                                    <span class="mr-4">👍 47 upvotes</span>
-                                    <span>💬 23 comments</span>
+                                    <span class="mr-4" data-lang="demo-upvotes">👍 47 点赞</span>
+                                    <span data-lang="demo-comments">💬 23 评论</span>
                                 </div>
                             </div>
                         </div>
                         <div class="mt-4 pt-4 border-t border-gray-600">
                             <div class="flex items-center justify-between">
                                 <div>
-                                    <span class="text-green-400 font-semibold">✅ PURCHASE INTENT DETECTED</span>
-                                    <div class="text-sm text-gray-400 mt-1">
-                                        Product: mechanical keyboard • Confidence: 73.3%
+                                    <span class="text-green-400 font-semibold" data-lang="demo-detected">✅ 检测到购买意图</span>
+                                    <div class="text-sm text-gray-400 mt-1" data-lang="demo-1-result">
+                                        产品：机械键盘 • 置信度：73.3%
                                     </div>
                                 </div>
-                                <div class="bg-green-600 px-4 py-2 rounded-lg">
-                                    <i class="fab fa-telegram mr-2"></i>Alert Sent
+                                <div class="bg-green-600 px-4 py-2 rounded-lg" data-lang="demo-alert-sent">
+                                    <i class="fab fa-telegram mr-2"></i>已发送通知
                                 </div>
                             </div>
                         </div>
@@ -204,8 +221,8 @@
                     <div class="p-6 bg-gray-700 rounded-lg">
                         <div class="flex items-start justify-between mb-4">
                             <div class="flex-1">
-                                <h4 class="font-bold text-lg mb-2">📝 Post #2</h4>
-                                <p class="text-gray-300 mb-3">
+                                <h4 class="font-bold text-lg mb-2" data-lang="demo-post-2-title">📝 帖子 #2</h4>
+                                <p class="text-gray-300 mb-3" data-lang="demo-post-2-content">
                                     "Just bought this amazing gaming setup! Check out my new RGB lights!"
                                 </p>
                                 <div class="text-sm text-gray-400">
@@ -217,13 +234,13 @@
                         <div class="mt-4 pt-4 border-t border-gray-600">
                             <div class="flex items-center justify-between">
                                 <div>
-                                    <span class="text-yellow-400 font-semibold">⚠️ NO PURCHASE INTENT</span>
-                                    <div class="text-sm text-gray-400 mt-1">
-                                        Reason: No matching patterns or keywords
+                                    <span class="text-yellow-400 font-semibold" data-lang="demo-no-intent">⚠️ 无购买意图</span>
+                                    <div class="text-sm text-gray-400 mt-1" data-lang="demo-2-result">
+                                        原因：没有匹配的模式或关键词
                                     </div>
                                 </div>
-                                <div class="bg-gray-600 px-4 py-2 rounded-lg">
-                                    <i class="fas fa-times mr-2"></i>Filtered
+                                <div class="bg-gray-600 px-4 py-2 rounded-lg" data-lang="demo-filtered">
+                                    <i class="fas fa-times mr-2"></i>已过滤
                                 </div>
                             </div>
                         </div>
@@ -236,8 +253,8 @@
     <!-- Quick Start Section -->
     <section id="quickstart" class="py-20">
         <div class="container mx-auto px-6">
-            <h2 class="text-4xl font-bold text-center mb-4">Quick Start</h2>
-            <p class="text-gray-600 text-center mb-12">Get up and running in 5 minutes</p>
+            <h2 class="text-4xl font-bold text-center mb-4" data-lang="qs-title">快速开始</h2>
+            <p class="text-gray-600 text-center mb-12" data-lang="qs-subtitle">5 分钟内启动运行</p>
 
             <div class="max-w-3xl mx-auto">
                 <div class="space-y-4">
@@ -248,7 +265,7 @@
                                 1
                             </div>
                             <div class="flex-1">
-                                <h3 class="font-bold text-lg mb-2">Clone the repository</h3>
+                                <h3 class="font-bold text-lg mb-2" data-lang="qs-step-1-title">克隆仓库</h3>
                                 <div class="code-block p-4">
                                     <code class="text-green-400 text-sm">
                                         git clone https://github.com/outhsics/arbitrage-flow-bot.git<br>
@@ -266,7 +283,7 @@
                                 2
                             </div>
                             <div class="flex-1">
-                                <h3 class="font-bold text-lg mb-2">Install dependencies</h3>
+                                <h3 class="font-bold text-lg mb-2" data-lang="qs-step-2-title">安装依赖</h3>
                                 <div class="code-block p-4">
                                     <code class="text-green-400 text-sm">
                                         npm install
@@ -283,11 +300,11 @@
                                 3
                             </div>
                             <div class="flex-1">
-                                <h3 class="font-bold text-lg mb-2">Configure environment</h3>
+                                <h3 class="font-bold text-lg mb-2" data-lang="qs-step-3-title">配置环境</h3>
                                 <div class="code-block p-4">
                                     <code class="text-green-400 text-sm">
                                         cp .env.example .env<br>
-                                        # Edit .env with your settings
+                                        # 编辑 .env 配置文件
                                     </code>
                                 </div>
                             </div>
@@ -301,7 +318,7 @@
                                 4
                             </div>
                             <div class="flex-1">
-                                <h3 class="font-bold text-lg mb-2">Start the bot</h3>
+                                <h3 class="font-bold text-lg mb-2" data-lang="qs-step-4-title">启动机器人</h3>
                                 <div class="code-block p-4">
                                     <code class="text-green-400 text-sm">
                                         npm run dev
@@ -318,32 +335,32 @@
     <!-- Use Cases Section -->
     <section class="py-20 bg-gray-100">
         <div class="container mx-auto px-6">
-            <h2 class="text-4xl font-bold text-center mb-4">Perfect For</h2>
-            <p class="text-gray-600 text-center mb-12">Use cases that benefit from automated Reddit monitoring</p>
+            <h2 class="text-4xl font-bold text-center mb-4" data-lang="usecases-title">适用场景</h2>
+            <p class="text-gray-600 text-center mb-12" data-lang="usecases-subtitle">从自动化 Reddit 监控中受益的用例</p>
 
             <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
                 <div class="bg-white p-8 rounded-xl shadow-lg">
                     <i class="fas fa-shipping-fast text-4xl text-purple-600 mb-4"></i>
-                    <h3 class="text-xl font-bold mb-3">Dropshipping</h3>
-                    <p class="text-gray-600">Identify trending products before they go mainstream. Match with suppliers on AliExpress/1688.</p>
+                    <h3 class="text-xl font-bold mb-3" data-lang="uc-1-title">代发货</h3>
+                    <p class="text-gray-600" data-lang="uc-1-desc">在产品成为主流趋势之前识别它们。匹配 AliExpress/1688 上的供应商。</p>
                 </div>
 
                 <div class="bg-white p-8 rounded-xl shadow-lg">
                     <i class="fas fa-percentage text-4xl text-purple-600 mb-4"></i>
-                    <h3 class="text-xl font-bold mb-3">Affiliate Marketing</h3>
-                    <p class="text-gray-600">Catch purchase intents early and provide relevant product recommendations with affiliate links.</p>
+                    <h3 class="text-xl font-bold mb-3" data-lang="uc-2-title">联盟营销</h3>
+                    <p class="text-gray-600" data-lang="uc-2-desc">尽早捕获购买意图并提供相关产品推荐及联盟链接。</p>
                 </div>
 
                 <div class="bg-white p-8 rounded-xl shadow-lg">
                     <i class="fas fa-chart-line text-4xl text-purple-600 mb-4"></i>
-                    <h3 class="text-xl font-bold mb-3">Market Research</h3>
-                    <p class="text-gray-600">Monitor consumer demand patterns across niche communities and discover emerging trends.</p>
+                    <h3 class="text-xl font-bold mb-3" data-lang="uc-3-title">市场研究</h3>
+                    <p class="text-gray-600" data-lang="uc-3-desc">监控垂直领域的消费者需求模式并发现新兴趋势。</p>
                 </div>
 
                 <div class="bg-white p-8 rounded-xl shadow-lg">
                     <i class="fas fa-user-plus text-4xl text-purple-600 mb-4"></i>
-                    <h3 class="text-xl font-bold mb-3">Lead Generation</h3>
-                    <p class="text-gray-600">Automatically identify high-intent potential customers for targeted marketing campaigns.</p>
+                    <h3 class="text-xl font-bold mb-3" data-lang="uc-4-title">潜在客户开发</h3>
+                    <p class="text-gray-600" data-lang="uc-4-desc">自动识别高意向潜在客户用于定向营销活动。</p>
                 </div>
             </div>
         </div>
@@ -352,7 +369,7 @@
     <!-- Tech Stack Section -->
     <section class="py-20">
         <div class="container mx-auto px-6">
-            <h2 class="text-4xl font-bold text-center mb-12">Built With Modern Technologies</h2>
+            <h2 class="text-4xl font-bold text-center mb-12" data-lang="tech-title">采用现代技术构建</h2>
 
             <div class="flex flex-wrap justify-center gap-8">
                 <div class="text-center">
@@ -396,18 +413,18 @@
     <!-- CTA Section -->
     <section class="py-20 gradient-bg text-white">
         <div class="container mx-auto px-6 text-center">
-            <h2 class="text-4xl font-bold mb-6">Ready to Start Capturing Opportunities?</h2>
-            <p class="text-xl mb-8 text-purple-100 max-w-2xl mx-auto">
-                Join the community and start monitoring Reddit for purchase intents today.
+            <h2 class="text-4xl font-bold mb-6" data-lang="cta-title">准备开始捕获机会了吗？</h2>
+            <p class="text-xl mb-8 text-purple-100 max-w-2xl mx-auto" data-lang="cta-subtitle">
+                加入社区，立即开始监控 Reddit 购买意图。
             </p>
             <div class="flex flex-col md:flex-row gap-4 justify-center">
                 <a href="https://github.com/outhsics/arbitrage-flow-bot" target="_blank"
                    class="bg-white text-purple-600 px-8 py-4 rounded-lg font-semibold hover:bg-purple-50 transition inline-flex items-center justify-center">
-                    <i class="fab fa-github mr-2"></i>Star on GitHub
+                    <i class="fab fa-github mr-2"></i><span data-lang="cta-star">在 GitHub 上 Star</span>
                 </a>
-                <a href="https://github.com/outhsics/arbitrage-flow-bot/blob/main/QUICKSTART.md"
+                <a href="https://github.com/outhsics/arbitrage-flow-bot/blob/main/README.zh-CN.md"
                    class="border-2 border-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-purple-600 transition inline-flex items-center justify-center">
-                    <i class="fas fa-book mr-2"></i>Read the Docs
+                    <i class="fas fa-book mr-2"></i><span data-lang="cta-docs">阅读文档</span>
                 </a>
             </div>
         </div>
@@ -420,9 +437,9 @@
                 <div class="mb-6 md:mb-0">
                     <div class="flex items-center space-x-2 text-white mb-2">
                         <i class="fas fa-robot text-2xl"></i>
-                        <span class="text-xl font-bold">Arbitrage Flow Bot</span>
+                        <span class="text-xl font-bold" data-lang="footer-title">套利流量机器人</span>
                     </div>
-                    <p class="text-sm">24/7 automated Reddit monitoring system</p>
+                    <p class="text-sm" data-lang="footer-desc">24小时自动化 Reddit 监控系统</p>
                 </div>
                 <div class="flex space-x-6">
                     <a href="https://github.com/outhsics/arbitrage-flow-bot" target="_blank" class="hover:text-white transition">
@@ -437,10 +454,191 @@
                 </div>
             </div>
             <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm">
-                <p>Built with ❤️ by <a href="https://github.com/outhsics" class="text-purple-400 hover:text-purple-300">Flow Hacker</a></p>
-                <p class="mt-2">MIT License • <a href="https://github.com/outhsics/arbitrage-flow-bot" class="text-purple-400 hover:text-purple-300">View on GitHub</a></p>
+                <p data-lang="footer-built">由 <a href="https://github.com/outhsics" class="text-purple-400 hover:text-purple-300">Flow Hacker</a> 用 ❤️ 构建</p>
+                <p class="mt-2">MIT License • <a href="https://github.com/outhsics/arbitrage-flow-bot" class="text-purple-400 hover:text-purple-300" data-lang="footer-view">在 GitHub 上查看</a></p>
             </div>
         </div>
     </footer>
+
+    <!-- Language Switching Script -->
+    <script>
+        const translations = {
+            zh: {
+                'title': '套利流量机器人',
+                'nav-features': '功能特性',
+                'nav-demo': '在线演示',
+                'nav-quickstart': '快速开始',
+                'nav-github': 'GitHub',
+                'hero-title': '24小时 Reddit 监控系统',
+                'hero-subtitle': '自动发现购买意图，AI 智能分析，实时响应市场机会。',
+                'btn-github': '查看 GitHub',
+                'btn-getstarted': '立即开始',
+                'stat-monitoring': '全天监控',
+                'stat-ai': 'AI',
+                'stat-ai-desc': '智能分析',
+                'stat-ts': 'TypeScript',
+                'stat-loc': '代码行数',
+                'features-title': '强大功能',
+                'features-subtitle': '监控 Reddit 购买意图并响应市场机会所需的一切功能。',
+                'feat-1-title': 'Reddit 监控',
+                'feat-1-desc': '多 Subreddit 并行监控，使用 Playwright 无头浏览器，智能过滤高质量内容。',
+                'feat-2-title': 'AI 智能分析',
+                'feat-2-desc': '多维度意图评分算法，结合模式匹配、关键词、参与度和时效性。',
+                'feat-3-title': '即时通知',
+                'feat-3-desc': 'Telegram 和 Webhook 高价值机会警报，不错过任何潜在销售机会。',
+                'feat-4-title': '生产就绪',
+                'feat-4-desc': 'PM2 进程管理、Winston 日志记录、自动重启，为 24/7 运行而构建。',
+                'feat-5-title': '类型安全',
+                'feat-5-desc': '完整的 TypeScript 实现，更好的可维护性，更少的 bug。',
+                'feat-6-title': '高度可配置',
+                'feat-6-desc': '自定义 Subreddit、评分阈值、通知和扫描间隔。',
+                'demo-title': '在线演示',
+                'demo-subtitle': '查看机器人如何分析 Reddit 帖子的购买意图',
+                'demo-post-1-title': '📝 帖子 #1',
+                'demo-post-1-content': '"Looking for a durable mechanical keyboard for programming. Budget around $100-150."',
+                'demo-upvotes': '👍 47 点赞',
+                'demo-comments': '💬 23 评论',
+                'demo-detected': '✅ 检测到购买意图',
+                'demo-1-result': '产品：机械键盘 • 置信度：73.3%',
+                'demo-alert-sent': '<i class="fab fa-telegram mr-2"></i>已发送通知',
+                'demo-post-2-title': '📝 帖子 #2',
+                'demo-post-2-content': '"Just bought this amazing gaming setup! Check out my new RGB lights!"',
+                'demo-no-intent': '⚠️ 无购买意图',
+                'demo-2-result': '原因：没有匹配的模式或关键词',
+                'demo-filtered': '<i class="fas fa-times mr-2"></i>已过滤',
+                'qs-title': '快速开始',
+                'qs-subtitle': '5 分钟内启动运行',
+                'qs-step-1-title': '克隆仓库',
+                'qs-step-2-title': '安装依赖',
+                'qs-step-3-title': '配置环境',
+                'qs-step-4-title': '启动机器人',
+                'usecases-title': '适用场景',
+                'usecases-subtitle': '从自动化 Reddit 监控中受益的用例',
+                'uc-1-title': '代发货',
+                'uc-1-desc': '在产品成为主流趋势之前识别它们。匹配 AliExpress/1688 上的供应商。',
+                'uc-2-title': '联盟营销',
+                'uc-2-desc': '尽早捕获购买意图并提供相关产品推荐及联盟链接。',
+                'uc-3-title': '市场研究',
+                'uc-3-desc': '监控垂直领域的消费者需求模式并发现新兴趋势。',
+                'uc-4-title': '潜在客户开发',
+                'uc-4-desc': '自动识别高意向潜在客户用于定向营销活动。',
+                'tech-title': '采用现代技术构建',
+                'cta-title': '准备开始捕获机会了吗？',
+                'cta-subtitle': '加入社区，立即开始监控 Reddit 购买意图。',
+                'cta-star': '在 GitHub 上 Star',
+                'cta-docs': '阅读文档',
+                'footer-title': '套利流量机器人',
+                'footer-desc': '24小时自动化 Reddit 监控系统',
+                'footer-built': '由 <a href="https://github.com/outhsics" class="text-purple-400 hover:text-purple-300">Flow Hacker</a> 用 ❤️ 构建',
+                'footer-view': '在 GitHub 上查看'
+            },
+            en: {
+                'title': 'Arbitrage Flow Bot',
+                'nav-features': 'Features',
+                'nav-demo': 'Demo',
+                'nav-quickstart': 'Quick Start',
+                'nav-github': 'GitHub',
+                'hero-title': '24/7 Reddit Monitoring System',
+                'hero-subtitle': 'Automatically discover purchase intents, analyze with AI, and respond to market opportunities in real-time.',
+                'btn-github': 'View on GitHub',
+                'btn-getstarted': 'Get Started',
+                'stat-monitoring': 'Monitoring',
+                'stat-ai': 'AI',
+                'stat-ai-desc': 'Powered',
+                'stat-ts': 'TypeScript',
+                'stat-loc': 'Lines of Code',
+                'features-title': 'Powerful Features',
+                'features-subtitle': 'Everything you need to monitor Reddit for purchase intents and respond to market opportunities.',
+                'feat-1-title': 'Reddit Monitoring',
+                'feat-1-desc': 'Multi-subreddit monitoring with Playwright headless browser. Smart filtering for quality content.',
+                'feat-2-title': 'AI-Powered Analysis',
+                'feat-2-desc': 'Multi-dimensional intent scoring algorithm combining pattern matching, keywords, engagement, and recency.',
+                'feat-3-title': 'Instant Notifications',
+                'feat-3-desc': 'Telegram & Webhook alerts for high-value opportunities. Never miss a potential sale.',
+                'feat-4-title': 'Production-Ready',
+                'feat-4-desc': 'PM2 process management, Winston logging, auto-restart. Built for 24/7 operation.',
+                'feat-5-title': 'Type-Safe',
+                'feat-5-desc': 'Full TypeScript implementation for better maintainability and fewer bugs.',
+                'feat-6-title': 'Highly Configurable',
+                'feat-6-desc': 'Customize subreddits, scoring thresholds, notifications, and scan intervals.',
+                'demo-title': 'Live Demo',
+                'demo-subtitle': 'See how the bot analyzes Reddit posts for purchase intents',
+                'demo-post-1-title': '📝 Post #1',
+                'demo-post-1-content': '"Looking for a durable mechanical keyboard for programming. Budget around $100-150."',
+                'demo-upvotes': '👍 47 upvotes',
+                'demo-comments': '💬 23 comments',
+                'demo-detected': '✅ PURCHASE INTENT DETECTED',
+                'demo-1-result': 'Product: mechanical keyboard • Confidence: 73.3%',
+                'demo-alert-sent': '<i class="fab fa-telegram mr-2"></i>Alert Sent',
+                'demo-post-2-title': '📝 Post #2',
+                'demo-post-2-content': '"Just bought this amazing gaming setup! Check out my new RGB lights!"',
+                'demo-no-intent': '⚠️ NO PURCHASE INTENT',
+                'demo-2-result': 'Reason: No matching patterns or keywords',
+                'demo-filtered': '<i class="fas fa-times mr-2"></i>Filtered',
+                'qs-title': 'Quick Start',
+                'qs-subtitle': 'Get up and running in 5 minutes',
+                'qs-step-1-title': 'Clone the repository',
+                'qs-step-2-title': 'Install dependencies',
+                'qs-step-3-title': 'Configure environment',
+                'qs-step-4-title': 'Start the bot',
+                'usecases-title': 'Perfect For',
+                'usecases-subtitle': 'Use cases that benefit from automated Reddit monitoring',
+                'uc-1-title': 'Dropshipping',
+                'uc-1-desc': 'Identify trending products before they go mainstream. Match with suppliers on AliExpress/1688.',
+                'uc-2-title': 'Affiliate Marketing',
+                'uc-2-desc': 'Catch purchase intents early and provide relevant product recommendations with affiliate links.',
+                'uc-3-title': 'Market Research',
+                'uc-3-desc': 'Monitor consumer demand patterns across niche communities and discover emerging trends.',
+                'uc-4-title': 'Lead Generation',
+                'uc-4-desc': 'Automatically identify high-intent potential customers for targeted marketing campaigns.',
+                'tech-title': 'Built With Modern Technologies',
+                'cta-title': 'Ready to Start Capturing Opportunities?',
+                'cta-subtitle': 'Join the community and start monitoring Reddit for purchase intents today.',
+                'cta-star': 'Star on GitHub',
+                'cta-docs': 'Read the Docs',
+                'footer-title': 'Arbitrage Flow Bot',
+                'footer-desc': '24/7 automated Reddit monitoring system',
+                'footer-built': 'Built with ❤️ by <a href="https://github.com/outhsics" class="text-purple-400 hover:text-purple-300">Flow Hacker</a>',
+                'footer-view': 'View on GitHub'
+            }
+        };
+
+        let currentLang = localStorage.getItem('lang') || 'zh';
+
+        function switchLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('lang', lang);
+
+            // Update all elements with data-lang attribute
+            document.querySelectorAll('[data-lang]').forEach(element => {
+                const key = element.getAttribute('data-lang');
+                if (translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+
+            // Update active button states
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Set active buttons for both desktop and mobile
+            document.getElementById(`btn-${lang}`).classList.add('active');
+            document.getElementById(`btn-${lang}-mobile`).classList.add('active');
+
+            // Update HTML lang attribute
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+
+            // Update title
+            document.title = lang === 'zh'
+                ? '套利流量机器人 - 24小时 Reddit 监控系统'
+                : 'Arbitrage Flow Bot - 24/7 Reddit Monitoring System';
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            switchLanguage(currentLang);
+        });
+    </script>
 </body>
 </html>
