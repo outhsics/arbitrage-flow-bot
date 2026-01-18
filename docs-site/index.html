@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arbitrage Flow Bot - 24/7 Reddit Monitoring System</title>
+    <meta name="description" content="24/7 automated system that monitors Reddit for purchase intents and enables rapid response to emerging market opportunities.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .code-block {
+            background: #1e293b;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-robot text-2xl"></i>
+                <span class="text-xl font-bold">Arbitrage Flow Bot</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#features" class="hover:text-purple-200 transition">Features</a>
+                <a href="#demo" class="hover:text-purple-200 transition">Demo</a>
+                <a href="#quickstart" class="hover:text-purple-200 transition">Quick Start</a>
+                <a href="https://github.com/outhsics/arbitrage-flow-bot" target="_blank" class="hover:text-purple-200 transition">
+                    <i class="fab fa-github mr-1"></i>GitHub
+                </a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <div class="container mx-auto px-6 py-20 text-center">
+            <div class="animate-float mb-8">
+                <i class="fas fa-satellite-dish text-8xl opacity-90"></i>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                24/7 Reddit Monitoring System
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 text-purple-100 max-w-3xl mx-auto">
+                Automatically discover purchase intents, analyze with AI, and respond to market opportunities in real-time.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="https://github.com/outhsics/arbitrage-flow-bot" target="_blank"
+                   class="bg-white text-purple-600 px-8 py-4 rounded-lg font-semibold hover:bg-purple-50 transition flex items-center justify-center">
+                    <i class="fab fa-github mr-2"></i>View on GitHub
+                </a>
+                <a href="#quickstart"
+                   class="border-2 border-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-purple-600 transition flex items-center justify-center">
+                    <i class="fas fa-rocket mr-2"></i>Get Started
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Section -->
+    <section class="py-12 bg-white border-b">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-4xl font-bold text-purple-600">24/7</div>
+                    <div class="text-gray-600 mt-2">Monitoring</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-purple-600">AI</div>
+                    <div class="text-gray-600 mt-2">Powered Analysis</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-purple-600">100%</div>
+                    <div class="text-gray-600 mt-2">TypeScript</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-purple-600">3K+</div>
+                    <div class="text-gray-600 mt-2">Lines of Code</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-4">Powerful Features</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
+                Everything you need to monitor Reddit for purchase intents and respond to market opportunities.
+            </p>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg feature-card transition duration-300">
+                    <div class="w-14 h-14 bg-purple-100 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fab fa-reddit text-3xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Reddit Monitoring</h3>
+                    <p class="text-gray-600">Multi-subreddit monitoring with Playwright headless browser. Smart filtering for quality content.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg feature-card transition duration-300">
+                    <div class="w-14 h-14 bg-blue-100 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-brain text-3xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">AI-Powered Analysis</h3>
+                    <p class="text-gray-600">Multi-dimensional intent scoring algorithm combining pattern matching, keywords, engagement, and recency.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg feature-card transition duration-300">
+                    <div class="w-14 h-14 bg-green-100 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fab fa-telegram text-3xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Instant Notifications</h3>
+                    <p class="text-gray-600">Telegram & Webhook alerts for high-value opportunities. Never miss a potential sale.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg feature-card transition duration-300">
+                    <div class="w-14 h-14 bg-yellow-100 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-3xl text-yellow-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Production-Ready</h3>
+                    <p class="text-gray-600">PM2 process management, Winston logging, auto-restart. Built for 24/7 operation.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg feature-card transition duration-300">
+                    <div class="w-14 h-14 bg-red-100 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fab fa-js text-3xl text-red-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Type-Safe</h3>
+                    <p class="text-gray-600">Full TypeScript implementation for better maintainability and fewer bugs.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg feature-card transition duration-300">
+                    <div class="w-14 h-14 bg-indigo-100 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-cogs text-3xl text-indigo-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Highly Configurable</h3>
+                    <p class="text-gray-600">Customize subreddits, scoring thresholds, notifications, and scan intervals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="py-20 bg-gray-900 text-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-4">Live Demo</h2>
+            <p class="text-gray-400 text-center mb-12">See how the bot analyzes Reddit posts for purchase intents</p>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gray-800 rounded-xl p-8">
+                    <!-- Post 1 -->
+                    <div class="mb-8 p-6 bg-gray-700 rounded-lg">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex-1">
+                                <h4 class="font-bold text-lg mb-2">📝 Post #1</h4>
+                                <p class="text-gray-300 mb-3">
+                                    "Looking for a durable mechanical keyboard for programming. Budget around $100-150."
+                                </p>
+                                <div class="text-sm text-gray-400">
+                                    <span class="mr-4">👍 47 upvotes</span>
+                                    <span>💬 23 comments</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-600">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-green-400 font-semibold">✅ PURCHASE INTENT DETECTED</span>
+                                    <div class="text-sm text-gray-400 mt-1">
+                                        Product: mechanical keyboard • Confidence: 73.3%
+                                    </div>
+                                </div>
+                                <div class="bg-green-600 px-4 py-2 rounded-lg">
+                                    <i class="fab fa-telegram mr-2"></i>Alert Sent
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Post 2 -->
+                    <div class="p-6 bg-gray-700 rounded-lg">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex-1">
+                                <h4 class="font-bold text-lg mb-2">📝 Post #2</h4>
+                                <p class="text-gray-300 mb-3">
+                                    "Just bought this amazing gaming setup! Check out my new RGB lights!"
+                                </p>
+                                <div class="text-sm text-gray-400">
+                                    <span class="mr-4">👍 234 upvotes</span>
+                                    <span>💬 67 comments</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-600">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-yellow-400 font-semibold">⚠️ NO PURCHASE INTENT</span>
+                                    <div class="text-sm text-gray-400 mt-1">
+                                        Reason: No matching patterns or keywords
+                                    </div>
+                                </div>
+                                <div class="bg-gray-600 px-4 py-2 rounded-lg">
+                                    <i class="fas fa-times mr-2"></i>Filtered
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Start Section -->
+    <section id="quickstart" class="py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-4">Quick Start</h2>
+            <p class="text-gray-600 text-center mb-12">Get up and running in 5 minutes</p>
+
+            <div class="max-w-3xl mx-auto">
+                <div class="space-y-4">
+                    <!-- Step 1 -->
+                    <div class="bg-white rounded-xl p-6 shadow-lg">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-10 h-10 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold mr-4">
+                                1
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold text-lg mb-2">Clone the repository</h3>
+                                <div class="code-block p-4">
+                                    <code class="text-green-400 text-sm">
+                                        git clone https://github.com/outhsics/arbitrage-flow-bot.git<br>
+                                        cd arbitrage-flow-bot
+                                    </code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="bg-white rounded-xl p-6 shadow-lg">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-10 h-10 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold mr-4">
+                                2
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold text-lg mb-2">Install dependencies</h3>
+                                <div class="code-block p-4">
+                                    <code class="text-green-400 text-sm">
+                                        npm install
+                                    </code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-white rounded-xl p-6 shadow-lg">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-10 h-10 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold mr-4">
+                                3
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold text-lg mb-2">Configure environment</h3>
+                                <div class="code-block p-4">
+                                    <code class="text-green-400 text-sm">
+                                        cp .env.example .env<br>
+                                        # Edit .env with your settings
+                                    </code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="bg-white rounded-xl p-6 shadow-lg">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-10 h-10 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold mr-4">
+                                4
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold text-lg mb-2">Start the bot</h3>
+                                <div class="code-block p-4">
+                                    <code class="text-green-400 text-sm">
+                                        npm run dev
+                                    </code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-4">Perfect For</h2>
+            <p class="text-gray-600 text-center mb-12">Use cases that benefit from automated Reddit monitoring</p>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <i class="fas fa-shipping-fast text-4xl text-purple-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-3">Dropshipping</h3>
+                    <p class="text-gray-600">Identify trending products before they go mainstream. Match with suppliers on AliExpress/1688.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <i class="fas fa-percentage text-4xl text-purple-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-3">Affiliate Marketing</h3>
+                    <p class="text-gray-600">Catch purchase intents early and provide relevant product recommendations with affiliate links.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <i class="fas fa-chart-line text-4xl text-purple-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-3">Market Research</h3>
+                    <p class="text-gray-600">Monitor consumer demand patterns across niche communities and discover emerging trends.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <i class="fas fa-user-plus text-4xl text-purple-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-3">Lead Generation</h3>
+                    <p class="text-gray-600">Automatically identify high-intent potential customers for targeted marketing campaigns.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section class="py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12">Built With Modern Technologies</h2>
+
+            <div class="flex flex-wrap justify-center gap-8">
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="TypeScript" class="w-12 h-12">
+                    </div>
+                    <div class="font-semibold">TypeScript</div>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg" alt="Node.js" class="w-12 h-12">
+                    </div>
+                    <div class="font-semibold">Node.js 18+</div>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-theater-masks text-4xl text-purple-600"></i>
+                    </div>
+                    <div class="font-semibold">Playwright</div>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-server text-4xl text-blue-600"></i>
+                    </div>
+                    <div class="font-semibold">PM2</div>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                        <i class="fab fa-telegram text-4xl text-blue-500"></i>
+                    </div>
+                    <div class="font-semibold">Telegram API</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 gradient-bg text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-6">Ready to Start Capturing Opportunities?</h2>
+            <p class="text-xl mb-8 text-purple-100 max-w-2xl mx-auto">
+                Join the community and start monitoring Reddit for purchase intents today.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="https://github.com/outhsics/arbitrage-flow-bot" target="_blank"
+                   class="bg-white text-purple-600 px-8 py-4 rounded-lg font-semibold hover:bg-purple-50 transition inline-flex items-center justify-center">
+                    <i class="fab fa-github mr-2"></i>Star on GitHub
+                </a>
+                <a href="https://github.com/outhsics/arbitrage-flow-bot/blob/main/QUICKSTART.md"
+                   class="border-2 border-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-purple-600 transition inline-flex items-center justify-center">
+                    <i class="fas fa-book mr-2"></i>Read the Docs
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2 text-white mb-2">
+                        <i class="fas fa-robot text-2xl"></i>
+                        <span class="text-xl font-bold">Arbitrage Flow Bot</span>
+                    </div>
+                    <p class="text-sm">24/7 automated Reddit monitoring system</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="https://github.com/outhsics/arbitrage-flow-bot" target="_blank" class="hover:text-white transition">
+                        <i class="fab fa-github text-2xl"></i>
+                    </a>
+                    <a href="#" class="hover:text-white transition">
+                        <i class="fab fa-twitter text-2xl"></i>
+                    </a>
+                    <a href="#" class="hover:text-white transition">
+                        <i class="fab fa-discord text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm">
+                <p>Built with ❤️ by <a href="https://github.com/outhsics" class="text-purple-400 hover:text-purple-300">Flow Hacker</a></p>
+                <p class="mt-2">MIT License • <a href="https://github.com/outhsics/arbitrage-flow-bot" class="text-purple-400 hover:text-purple-300">View on GitHub</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

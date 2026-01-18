@@ -10,14 +10,13 @@
 
   ### **24/7 Global Demand Monitoring & Automated Arbitrage System**
 
-  [![Build Status](https://img.shields.io/github/actions/workflow/status/username/arbitrage-flow-bot/build.yml?style=flat-square)](https://github.com/username/arbitrage-flow-bot/actions)
-  [![codecov](https://codecov.io/gh/username/arbitrage-flow-bot/branch/main/graph/badge.svg)](https://codecov.io/gh/username/arbitrage-flow-bot)
+  [![Live Demo](https://img.shields.io/badge/demo-live-brightgreen.svg?style=flat-square)](https://docs-site-kqolxygh6-outhsics-projects.vercel.app)
   [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
-  [![GitHub stars](https://img.shields.io/github/stars/username/arbitrage-flow-bot?style=social)](https://github.com/username/arbitrage-flow-bot/stargazers)
+  [![GitHub stars](https://img.shields.io/github/stars/outhsics/arbitrage-flow-bot?style=social)](https://github.com/outhsics/arbitrage-flow-bot/stargazers)
 
-  **Automatically discover purchase intents from Reddit → Match with suppliers → Generate conversion pages**
+  **👉 [Live Demo](https://docs-site-kqolxygh6-outhsics-projects.vercel.app)** | **Automatically discover purchase intents from Reddit → Match with suppliers → Generate conversion pages**
 
-  [Features](#-features) • [Quick Start](#-quick-start) • [Configuration](#-configuration) • [Architecture](#-architecture) • [Roadmap](#-roadmap)
+  [Features](#-features) • [Live Demo](https://docs-site-kqolxygh6-outhsics-projects.vercel.app) • [Quick Start](#-quick-start) • [中文文档](./README.zh-CN.md)
 
 </div>
 
