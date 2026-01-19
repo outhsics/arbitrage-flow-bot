@@ -26,6 +26,7 @@ export const config: BotConfig = {
   telegramChatId: process.env.TELEGRAM_CHAT_ID,
   webhookUrl: process.env.WEBHOOK_URL,
   webhookEnabled: process.env.WEBHOOK_ENABLED === 'true',
+  notificationLanguage: (process.env.NOTIFICATION_LANGUAGE as 'en' | 'zh') || 'zh',
 };
 
 export default config;

@@ -49,4 +49,5 @@ export interface BotConfig {
   telegramChatId?: string;
   webhookUrl?: string;
   webhookEnabled: boolean;
+  notificationLanguage?: 'en' | 'zh';
 }

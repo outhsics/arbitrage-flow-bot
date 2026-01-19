@@ -3,9 +3,11 @@ import TelegramBot from 'node-telegram-bot-api';
 import type { PurchaseIntent } from '../types/index.js';
 import logger from './logger.js';
 import { config } from './config.js';
+import { t, translateUrgency } from './i18n.js';
 
 export class NotificationService {
   private telegramBot: TelegramBot | null = null;
+  private lang = config.notificationLanguage || 'zh';
 
   constructor() {
     if (config.telegramBotToken) {
@@ -23,23 +25,24 @@ export class NotificationService {
    */
   async sendAlert(intent: PurchaseIntent): Promise<void> {
     const { post, confidenceScore, potentialProduct, urgencyLevel } = intent;
+    const translations = t(this.lang);
 
     const message = `
-🚀 <b>High Purchase Intent Detected!</b>
+${translations.alertTitle}
 
-<b>Product:</b> ${potentialProduct}
-<b>Confidence:</b> ${(confidenceScore * 100).toFixed(1)}%
-<b>Urgency:</b> ${urgencyLevel.toUpperCase()}
+<b>${translations.productLabel}:</b> ${potentialProduct}
+<b>${translations.confidenceLabel}:</b> ${(confidenceScore * 100).toFixed(1)}%
+<b>${translations.urgencyLabel}:</b> ${translateUrgency(urgencyLevel, this.lang)}
 
-<b>Subreddit:</b> r/${post.subreddit}
-<b>Upvotes:</b> ${post.upvotes} | <b>Comments:</b> ${post.commentCount}
+<b>${translations.subredditLabel}:</b> r/${post.subreddit}
+<b>${translations.upvotesLabel}:</b> ${post.upvotes} | <b>${translations.commentsLabel}:</b> ${post.commentCount}
 
-<b>Title:</b>
+<b>${translations.titleLabel}:</b>
 ${post.title}
 
-<b>Keywords:</b> ${intent.extractedKeywords.join(', ')}
+<b>${translations.keywordsLabel}:</b> ${intent.extractedKeywords.join(', ')}
 
-<b>Link:</b> ${post.url}
+<b>${translations.linkLabel}:</b> ${post.url}
     `.trim();
 
     // Send to Telegram
@@ -95,16 +98,17 @@ ${post.title}
   async sendSummary(intents: PurchaseIntent[]): Promise<void> {
     if (intents.length === 0) return;
 
+    const translations = t(this.lang);
     const highUrgency = intents.filter((i) => i.urgencyLevel === 'high');
     const message = `
-📊 <b>Arbitrage Bot Summary</b>
+${translations.summaryTitle}
 
-<i>Scan completed: ${new Date().toLocaleString()}</i>
+<i>${translations.scanCompleted}: ${new Date().toLocaleString()}</i>
 
-<b>Total Intents:</b> ${intents.length}
-<b>High Urgency:</b> ${highUrgency.length}
+<b>${translations.totalIntents}:</b> ${intents.length}
+<b>${translations.highUrgency}:</b> ${highUrgency.length}
 
-<b>Top Opportunities:</b>
+<b>${translations.topOpportunities}:</b>
 ${intents
   .slice(0, 5)
   .map(
@@ -132,9 +136,10 @@ ${intents
   async sendError(error: string, context?: string): Promise<void> {
     if (this.telegramBot && config.telegramChatId) {
       try {
+        const translations = t(this.lang);
         await this.telegramBot.sendMessage(
           config.telegramChatId,
-          `⚠️ <b>Arbitrage Bot Error</b>\n\n${context ? `<b>Context:</b> ${context}\n` : ''}<b>Error:</b> ${error}`,
+          `${translations.errorTitle}\n\n${context ? `<b>${translations.contextLabel}:</b> ${context}\n` : ''}<b>${translations.errorLabel}:</b> ${error}`,
           {
             parse_mode: 'HTML',
           }
